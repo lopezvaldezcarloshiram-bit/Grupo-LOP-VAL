@@ -40,6 +40,8 @@
 /* ----- Base ----- */
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+html.lenis { scroll-behavior: auto; }
+html.lenis, html.lenis body { height: auto; }
 body {
   margin: 0;
   background: var(--paper);
@@ -622,3 +624,39 @@ html:not(.js) .flow__rail span { transform: scaleX(1); }
 .cat-group__body-inner { overflow: hidden; min-height: 0; }
 .cat-group[data-collapsed] .cat-group__body { grid-template-rows: 0fr; }
 .cat-group[data-force-open] .cat-group__body { grid-template-rows: 1fr; }
+
+/* ==========================================================================
+   Custom cursor — dot + lagging ring, grows over interactive elements.
+   ========================================================================== */
+.cursor {
+  position: fixed; top: 0; left: 0; z-index: 999; pointer-events: none;
+  opacity: 0; transition: opacity .25s;
+}
+.cursor.is-visible { opacity: 1; }
+.cursor__dot, .cursor__ring {
+  position: absolute; top: 0; left: 0; border-radius: 50%;
+  mix-blend-mode: difference;
+}
+.cursor__dot { width: 6px; height: 6px; background: #fff; }
+.cursor__ring {
+  width: 34px; height: 34px; border: 1px solid #fff;
+  transition: width .25s var(--ease), height .25s var(--ease);
+}
+.cursor.is-active .cursor__ring { width: 56px; height: 56px; }
+
+body.has-custom-cursor, body.has-custom-cursor a, body.has-custom-cursor button, body.has-custom-cursor input {
+  cursor: none;
+}
+@media (hover: none) {
+  .cursor { display: none; }
+}
+
+/* ==========================================================================
+   Headline split-text reveal (scroll-triggered, staggered per word).
+   ========================================================================== */
+.js [data-split-text] .word { display: inline-block; overflow: hidden; vertical-align: top; }
+.js [data-split-text] .word > span {
+  display: inline-block; transform: translateY(100%);
+  transition: transform .6s var(--ease);
+}
+.js [data-split-text] .word.is-visible > span { transform: none; }

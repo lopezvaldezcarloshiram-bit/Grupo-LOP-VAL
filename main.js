@@ -48,6 +48,90 @@
     update();
   }
 
+  /* ----- Smooth (inertia) scrolling via Lenis, synced to ScrollTrigger ----- */
+  function initSmoothScroll() {
+    if (!window.Lenis) return;
+    if (window.matchMedia("(hover: none)").matches) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    var lenis = new window.Lenis({ duration: 1.1, smoothWheel: true });
+
+    if (window.gsap && window.ScrollTrigger) {
+      lenis.on("scroll", window.ScrollTrigger.update);
+      window.gsap.ticker.add(function (time) { lenis.raf(time * 1000); });
+      window.gsap.ticker.lagSmoothing(0);
+    } else {
+      requestAnimationFrame(function raf(time) { lenis.raf(time); requestAnimationFrame(raf); });
+    }
+  }
+
+  /* ----- Custom cursor: dot + lagging ring, grows over interactive elements ----- */
+  function initCustomCursor() {
+    if (window.matchMedia("(hover: none)").matches) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var cursor = $("[data-cursor]");
+    if (!cursor) return;
+    var dot = $(".cursor__dot", cursor);
+    var ring = $(".cursor__ring", cursor);
+    var x = 0, y = 0, rx = 0, ry = 0, shown = false;
+
+    doc.addEventListener("mousemove", function (e) {
+      x = e.clientX; y = e.clientY;
+      dot.style.transform = "translate(" + x + "px," + y + "px) translate(-50%,-50%)";
+      if (!shown) { shown = true; cursor.classList.add("is-visible"); rx = x; ry = y; }
+    });
+
+    (function loop() {
+      rx += (x - rx) * 0.18;
+      ry += (y - ry) * 0.18;
+      ring.style.transform = "translate(" + rx + "px," + ry + "px) translate(-50%,-50%)";
+      requestAnimationFrame(loop);
+    })();
+
+    doc.addEventListener("mouseover", function (e) {
+      cursor.classList.toggle("is-active", !!e.target.closest("a, button, input, [data-group-toggle]"));
+    });
+    doc.body.classList.add("has-custom-cursor");
+  }
+
+  /* ----- Headline text: split into words, reveal staggered on scroll ----- */
+  function initSplitHeadings() {
+    var els = $$("[data-split-text]");
+    if (!els.length || !("IntersectionObserver" in window)) return;
+
+    function wrapWords(node) {
+      if (node.nodeType === 3) {
+        var parts = node.textContent.split(/(\s+)/).filter(function (w) { return w.length; });
+        var frag = doc.createDocumentFragment();
+        parts.forEach(function (w) {
+          if (/^\s+$/.test(w)) { frag.appendChild(doc.createTextNode(w)); return; }
+          var outer = doc.createElement("span");
+          outer.className = "word";
+          var inner = doc.createElement("span");
+          inner.textContent = w;
+          outer.appendChild(inner);
+          frag.appendChild(outer);
+        });
+        node.parentNode.replaceChild(frag, node);
+      } else if (node.nodeType === 1) {
+        Array.prototype.slice.call(node.childNodes).forEach(wrapWords);
+      }
+    }
+    els.forEach(function (el) { Array.prototype.slice.call(el.childNodes).forEach(wrapWords); });
+
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        $$(".word", entry.target).forEach(function (w, i) {
+          w.style.transitionDelay = (i * 0.035) + "s";
+          w.classList.add("is-visible");
+        });
+        io.unobserve(entry.target);
+      });
+    }, { threshold: 0.2, rootMargin: "0px 0px -10% 0px" });
+    els.forEach(function (el) { io.observe(el); });
+  }
+
   /* ----- Reveal on scroll (with safety timeout) ----- */
   function initReveal() {
     var items = $$(".reveal:not([data-split])");
@@ -411,6 +495,9 @@
 
   function boot() {
     safe(initNav, "nav");
+    safe(initSmoothScroll, "smoothscroll");
+    safe(initCustomCursor, "cursor");
+    safe(initSplitHeadings, "splitheadings");
     safe(initProgress, "progress");
     safe(initReveal, "reveal");
     safe(initCounters, "counters");
