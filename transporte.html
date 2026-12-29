@@ -45,14 +45,21 @@
         <a class="back" href="index.html#productos"><span aria-hidden="true">←</span> Volver a Productos</a>
         <h1>Refacciones para aeronaves, trenes y vehículos terrestres</h1>
         <p>Distribuidores de productos nacionales e internacionales, importadores para talleres MRO. Suministros ferroviarios y abastecimiento para vehículos ligeros y de flotilla.</p>
+
+        <div class="cat-search">
+          <input type="search" class="cat-search__input" placeholder="Buscar producto o palabra clave…" data-catalog-search aria-label="Buscar en este catálogo">
+        </div>
       </div>
     </section>
 
     <section class="cat-groups">
       <div class="wrap">
 
-        <div class="cat-group reveal">
-          <div class="cat-group__head"><span class="cat-group__n">4</span><h2>Refacciones aeronáuticas y equipo de apoyo en tierra</h2></div>
+        <p class="cat-search__empty" data-catalog-noresults hidden>No encontramos productos con ese término. Escríbenos por WhatsApp y lo conseguimos de todas formas.</p>
+
+        <div class="cat-group reveal" data-group>
+          <button class="cat-group__head" type="button" data-group-toggle aria-expanded="true"><span class="cat-group__n">4</span><h2>Refacciones aeronáuticas y equipo de apoyo en tierra</h2><span class="cat-group__chevron" aria-hidden="true"></span></button>
+          <div class="cat-group__body" data-group-body><div class="cat-group__body-inner">
 
           <div class="cat-sub">
             <h3>Equipo de apoyo en tierra (GSE)</h3>
@@ -86,10 +93,12 @@
               <li>Equipo de inspección: boroscopios, medidores y calibradores</li>
             </ul>
           </div>
+        </div></div>
         </div>
 
-        <div class="cat-group reveal">
-          <div class="cat-group__head"><span class="cat-group__n">3</span><h2>Refacciones automotrices y vehículos pesados</h2></div>
+        <div class="cat-group reveal" data-group>
+          <button class="cat-group__head" type="button" data-group-toggle aria-expanded="true"><span class="cat-group__n">3</span><h2>Refacciones automotrices y vehículos pesados</h2><span class="cat-group__chevron" aria-hidden="true"></span></button>
+          <div class="cat-group__body" data-group-body><div class="cat-group__body-inner">
 
           <div class="cat-sub">
             <h3>Motor</h3>
@@ -154,10 +163,12 @@
               <li>Aditivos y limpiadores</li>
             </ul>
           </div>
+        </div></div>
         </div>
 
-        <div class="cat-group reveal">
-          <div class="cat-group__head"><span class="cat-group__n">+</span><h2>Suministros ferroviarios</h2></div>
+        <div class="cat-group reveal" data-group>
+          <button class="cat-group__head" type="button" data-group-toggle aria-expanded="true"><span class="cat-group__n">+</span><h2>Suministros ferroviarios</h2><span class="cat-group__chevron" aria-hidden="true"></span></button>
+          <div class="cat-group__body" data-group-body><div class="cat-group__body-inner">
           <div class="cat-sub">
             <ul class="cat-list">
               <li>Material rodante hasta componentes de vía</li>
@@ -165,6 +176,7 @@
               <li>Abastecimiento para talleres MRO ferroviarios</li>
             </ul>
           </div>
+        </div></div>
         </div>
 
         <div class="cat-note reveal">

@@ -280,6 +280,71 @@
     });
   }
 
+  /* ----- Catalog pages: accordion groups + live search ----- */
+  function initCatalog() {
+    var groups = $$("[data-group]");
+    if (!groups.length) return;
+
+    groups.forEach(function (g, i) {
+      var toggle = $("[data-group-toggle]", g);
+      if (!toggle) return;
+      if (i !== 0) {
+        g.setAttribute("data-collapsed", "");
+        toggle.setAttribute("aria-expanded", "false");
+      }
+      toggle.addEventListener("click", function () {
+        var collapsed = g.hasAttribute("data-collapsed");
+        g.toggleAttribute("data-collapsed", !collapsed);
+        toggle.setAttribute("aria-expanded", String(collapsed));
+      });
+    });
+
+    var input = $("[data-catalog-search]");
+    if (!input) return;
+    var noResults = $("[data-catalog-noresults]");
+
+    function norm(s) {
+      return (s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    }
+
+    input.addEventListener("input", function () {
+      var q = norm(input.value.trim());
+      var anyVisible = false;
+
+      groups.forEach(function (g) {
+        if (!q) {
+          $$(".cat-sub", g).forEach(function (sub) {
+            sub.hidden = false;
+            $$("li", sub).forEach(function (li) { li.hidden = false; });
+          });
+          g.hidden = false;
+          g.removeAttribute("data-force-open");
+          return;
+        }
+
+        var groupHasMatch = false;
+        $$(".cat-sub", g).forEach(function (sub) {
+          var h3 = $("h3", sub);
+          var h3Match = h3 && norm(h3.textContent).indexOf(q) !== -1;
+          var subHasMatch = false;
+          $$("li", sub).forEach(function (li) {
+            var match = h3Match || norm(li.textContent).indexOf(q) !== -1;
+            li.hidden = !match;
+            if (match) subHasMatch = true;
+          });
+          sub.hidden = !subHasMatch;
+          if (subHasMatch) groupHasMatch = true;
+        });
+
+        g.hidden = !groupHasMatch;
+        g.toggleAttribute("data-force-open", groupHasMatch);
+        if (groupHasMatch) anyVisible = true;
+      });
+
+      if (noResults) noResults.hidden = anyVisible || !q;
+    });
+  }
+
   /* ----- Card tilt on pointer ----- */
   function initTilt() {
     if (window.matchMedia("(hover: none)").matches) return;
@@ -352,6 +417,7 @@
     safe(initHero, "hero");
     safe(initHero3D, "hero3d");
     safe(initFilters, "filters");
+    safe(initCatalog, "catalog");
     safe(initTilt, "tilt");
     safe(initContact, "contact");
     safe(initForm, "form");

@@ -45,14 +45,21 @@
         <a class="back" href="index.html#productos"><span aria-hidden="true">←</span> Volver a Productos</a>
         <h1>Herramientas industriales</h1>
         <p>Aquí con nosotros encontrarás todos los productos de herramientas, tanto manuales como equipos especializados, para profesionales y aficionados.</p>
+
+        <div class="cat-search">
+          <input type="search" class="cat-search__input" placeholder="Buscar producto o palabra clave…" data-catalog-search aria-label="Buscar en este catálogo">
+        </div>
       </div>
     </section>
 
     <section class="cat-groups">
       <div class="wrap">
 
-        <div class="cat-group reveal">
-          <div class="cat-group__head"><span class="cat-group__n">5.4</span><h2>Herramienta manual y eléctrica</h2></div>
+        <p class="cat-search__empty" data-catalog-noresults hidden>No encontramos productos con ese término. Escríbenos por WhatsApp y lo conseguimos de todas formas.</p>
+
+        <div class="cat-group reveal" data-group>
+          <button class="cat-group__head" type="button" data-group-toggle aria-expanded="true"><span class="cat-group__n">5.4</span><h2>Herramienta manual y eléctrica</h2><span class="cat-group__chevron" aria-hidden="true"></span></button>
+          <div class="cat-group__body" data-group-body><div class="cat-group__body-inner">
 
           <div class="cat-sub">
             <h3>Herramienta manual</h3>
@@ -75,6 +82,7 @@
               <li>Sierras circulares, caladoras y cortadoras</li>
             </ul>
           </div>
+        </div></div>
         </div>
 
         <div class="cat-note reveal">
